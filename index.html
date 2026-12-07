@@ -28,7 +28,7 @@
   --paper:#F3F6F4;        /* 白磁: 地 */
   --plate:#FFFFFF;        /* 器: 面 */
   --ink:#1E2A30;          /* 藍墨: 文字 */
-  --muted:#66737A;
+  --muted:#5B676E;
   --line:#DCE3DF;
   --celadon:#5E9A8E;      /* 青磁 */
   --celadon-deep:#336B60; /* 青磁(濃) */
@@ -192,6 +192,7 @@ button.chip{min-height:28px}
 .sheet-inner{max-width:520px;margin:0 auto}
 .grabber{width:36px;height:5px;border-radius:3px;background:var(--line);margin:var(--s1) auto var(--s2)}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:0 calc(var(--s2) * -1) var(--s3) 0}
+.sheet-head h2:focus{outline:none}
 .sheet-head h2{font-family:var(--serif);font-size:18px;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:var(--s2)}
 .group-title{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.04em;margin:var(--s5) 0 var(--s3);padding-top:var(--s5);border-top:1.5px solid var(--line)}
 .group-title.first{margin-top:0;padding-top:0;border-top:0}
@@ -207,16 +208,21 @@ textarea.input{min-height:84px;resize:vertical;line-height:1.6}
 .input[type="time"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .input[type="number"]{-webkit-appearance:none;appearance:none}
 img,svg{max-width:100%}
-.input::placeholder{color:var(--muted);opacity:.7}
+.input::placeholder{color:var(--muted);opacity:1}
 .inline-field{display:flex;align-items:center;gap:var(--s3)}
 .inline-field>label{margin:0!important;min-width:2.5em}
+.mults button,.btn-sm,.fav-toggle,.chip,.lbl-row .btn-text,.choices button,.quick button{position:relative}
+.mults button::after,.choices button::after,.quick button::after{content:"";position:absolute;inset:-5px 0}
+.btn-sm::after,.fav-toggle::after,.chip::after,.lbl-row .btn-text::after{content:"";position:absolute;inset:-6px -4px}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:var(--s1) 0}
+.meter i{display:block;height:100%;background:var(--celadon-deep);border-radius:3px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
 .hint{font-size:12px;color:var(--muted);margin-top:var(--s1);line-height:1.6}
 .hint a{color:var(--celadon-deep)}
 
 /* 選択状態はすべてこの見た目に統一 */
-.seg{display:flex;background:var(--plate);border:1.5px solid var(--line);border-radius:var(--r-field);padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:transparent;border-radius:var(--r-inner);min-height:36px;padding:0 4px;font-size:14px;color:var(--ink)}
+.seg{display:flex;background:var(--plate);border:1.5px solid var(--line);border-radius:var(--r-field);padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:var(--r-inner);min-height:40px;padding:0 4px;font-size:14px;color:var(--ink)}
 .seg button[aria-pressed="true"],.mults button[aria-pressed="true"]{background:var(--celadon-deep);color:var(--on-accent);font-weight:700;border-color:var(--celadon-deep)}
 
 .photo-preview{width:100%;max-height:200px;object-fit:cover;border-radius:var(--r-surface);display:block;margin-bottom:var(--s4)}
@@ -246,7 +252,7 @@ img,svg{max-width:100%}
 .steps b{display:block;margin-bottom:var(--s2);font-size:14px}
 .steps .row{justify-content:flex-start}
 .steps .row>*{flex:0 1 auto}
-.btn-sm{min-height:38px;padding:0 var(--s4);font-size:14px}
+.btn-sm{min-height:38px;padding:0 var(--s4);font-size:14px;white-space:normal;max-width:100%}
 .steps .step-title{font-weight:700;margin-bottom:var(--s2)}
 
 /* ---------- feedback ---------- */
@@ -256,6 +262,8 @@ img,svg{max-width:100%}
 .error{color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,transparent);border-radius:var(--r-field);padding:var(--s3) 14px;font-size:14px;margin-bottom:var(--s4)}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%) translateY(-16px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:var(--r-pill);font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%)}
+.week g[role=button]:focus{outline:none}
+.week g[role=button]:focus-visible rect:nth-child(2){stroke:var(--ink);stroke-width:2}
 .week svg{width:100%;height:auto;display:block}
 .period{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s3) calc(var(--s2) * -1) var(--s2);text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:12px;color:var(--muted);margin:var(--s2) 0 var(--s1)}
@@ -288,13 +296,13 @@ img,svg{max-width:100%}
 .legend .key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .legend .key.dash{height:0;width:16px;border-radius:0;border-top:1.5px dashed var(--muted);vertical-align:3px}
 .period-label{font-weight:500;font-feature-settings:"tnum"}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s5)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:var(--s3);margin-top:var(--s5)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion: reduce){.ring,.sheet,.overlay,.btn,.bar i{transition:none}.spin{animation-duration:3s}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" role="main">
   <header class="top">
     <div class="brand">ほどよく</div>
     <div class="top-actions">
@@ -343,7 +351,7 @@ img,svg{max-width:100%}
 <input type="file" accept="application/json" id="importInput" class="sr" aria-hidden="true" tabindex="-1">
 
 <div class="overlay" id="overlay"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sheet-inner"><div class="grabber"></div><div id="sheetBody"></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" inert><div class="sheet-inner"><div class="grabber"></div><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -379,9 +387,30 @@ const SET_KEY  = 'hodoyoku.settings.v1';
 
 /* ---------- storage ---------- */
 function load(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch{ return fallback; } }
-function save(key, val){
+function save(key, val, quiet){
   try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
-  catch(e){ toast('端末の保存容量がいっぱいです。設定からバックアップして古い写真を整理してください'); return false; }
+  catch(e){ if(!quiet) toast('保存容量がいっぱいです。設定の「写真を軽くする」を試してください'); return false; }
+}
+// 保存容量の目安(iPhoneのSafariはおよそ5MB=約250万文字)
+const STORAGE_CAP = 2500000;
+function storageInfo(){
+  let used = 0; try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); used += k.length + (localStorage.getItem(k) || '').length; } }catch{}
+  let photos = 0, photoChars = 0;
+  Object.values(data.days).forEach(d => (d.meals || []).forEach(m => { if(m.thumb){ photos++; photoChars += m.thumb.length; } }));
+  return {used, ratio: used / STORAGE_CAP, photos, photoChars};
+}
+// 写真のサムネイルを小さく作り直す(写真は消さない。記録の中身は変えない)
+async function compactThumbs(size = 96, q = .6){
+  const metas = []; Object.values(data.days).forEach(d => (d.meals || []).forEach(m => { if(m.thumb && m.thumb.length > 3500) metas.push(m); }));
+  let saved = 0;
+  for(const m of metas){
+    try{
+      const img = new Image(); img.src = m.thumb; await img.decode();
+      const next = squareThumb(img, size, q);
+      if(next.length < m.thumb.length){ saved += m.thumb.length - next.length; m.thumb = next; }
+    }catch{}
+  }
+  return {count: metas.length, saved};
 }
 let settings = Object.assign({
   provider:'gemini', geminiAuth:'header', addExercise:true,
@@ -775,18 +804,39 @@ function openExerciseKeep(state){ const y = $('#sheet').scrollTop; openExercise(
 
 /* ---------- sheet ---------- */
 let sheetCloseHook = null;
+let sheetOpener = null;   // シートを開いたボタン(閉じたらここにフォーカスを戻す)
 function openSheet(html){
   stopLoading();
+  const sheet = $('#sheet'), wasOpen = sheet.classList.contains('open');
+  const active = document.activeElement;
+  if(!wasOpen) sheetOpener = active && active !== document.body ? {el: active, id: active.id} : null;
+  const keepId = wasOpen && sheet.contains(active) && active.id ? active.id : null;   // 作り直しの前にいた部品
   $('#sheetBody').innerHTML = html;
+  const title = $('#sheetBody h2'); if(title){ title.id = 'sheetTitle'; title.tabIndex = -1; }
   $('#overlay').classList.add('open');
-  $('#sheet').classList.add('open');
-  $('#sheet').scrollTop = 0;
+  sheet.classList.add('open');
+  sheet.inert = false;
+  document.querySelectorAll('.app, .dock').forEach(el => el.inert = true);
+  if(!wasOpen) sheet.scrollTop = 0;
+  const target = (keepId && document.getElementById(keepId)) || title;
+  if(target) target.focus({preventScroll: true});
 }
 function closeSheet(){
+  const sheet = $('#sheet');
+  if(!sheet.classList.contains('open')) return;
   $('#overlay').classList.remove('open');
-  $('#sheet').classList.remove('open');
+  sheet.classList.remove('open');
+  document.querySelectorAll('.app, .dock').forEach(el => el.inert = false);
+  sheet.inert = true;
   if(sheetCloseHook){ const h = sheetCloseHook; sheetCloseHook = null; h(); }
+  // 開いたボタンへフォーカスを戻す(作り直されていたら同じidの部品へ)
+  if(sheetOpener){
+    const el = document.contains(sheetOpener.el) ? sheetOpener.el : (sheetOpener.id && document.getElementById(sheetOpener.id));
+    if(el) el.focus({preventScroll: true});
+    sheetOpener = null;
+  }
 }
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#sheet').classList.contains('open')) closeSheet(); });
 $('#overlay').onclick = closeSheet;
 const closeBtn = `<button class="icon-btn" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 document.addEventListener('click', e => { if(e.target.closest('[data-close]')) closeSheet(); });
@@ -808,11 +858,11 @@ function resize(img, max, quality){
   c.getContext('2d').drawImage(img, 0, 0, w, h);
   return c.toDataURL('image/jpeg', quality);
 }
-function squareThumb(img, size){
+function squareThumb(img, size, q = .65){
   const s = Math.min(img.naturalWidth, img.naturalHeight);
   const c = document.createElement('canvas'); c.width = size; c.height = size;
   c.getContext('2d').drawImage(img, (img.naturalWidth-s)/2, (img.naturalHeight-s)/2, s, s, 0, 0, size, size);
-  return c.toDataURL('image/jpeg', .7);
+  return c.toDataURL('image/jpeg', q);
 }
 
 /* ---------- AI API ---------- */
@@ -1054,7 +1104,7 @@ function openCopyAnalyze(draft, correction, error){
       </div></li>
       <li><div><b>チャットアプリに貼り付けて送信</b><div class="hint">Claude・ChatGPT・Geminiなど、ふだん使っているアプリでOKです。${isPhoto ? '「写真を共有」でアプリを選び、依頼文も一緒に貼り付けてください。' : ''}</div></div></li>
       <li><div><b>返ってきた答えを全部コピーして、ここに貼り付け</b>
-        <textarea class="input" id="cpPaste" placeholder='{"items":[ ... ]} のような答えをそのまま貼り付け' style="min-height:110px;font-size:14px;margin-bottom:var(--s2)"></textarea>
+        <textarea class="input" id="cpPaste" aria-label="チャットアプリの答え" placeholder='{"items":[ ... ]} のような答えをそのまま貼り付け' style="min-height:110px;font-size:14px;margin-bottom:var(--s2)"></textarea>
         <div class="row">
           <button class="btn btn-secondary btn-sm" id="cpFromClip">ペースト</button>
           <button class="btn btn-primary btn-sm" id="cpLoad">読み込む</button>
@@ -1090,7 +1140,7 @@ $('#fileInput').onchange = async e => {
     const img = await loadImage(file);
     const draft = newDraft('photo');
     draft.image = resize(img, 1024, .82);   // 送信用(保存はしない)
-    draft.thumb = squareThumb(img, 200);    // 一覧用の小さなサムネイル
+    draft.thumb = squareThumb(img, 120);    // 一覧用の小さなサムネイル(表示は42px。容量を抑えるため120px)
     openEntry(draft);
   }catch(err){ toast(err.message); }
 };
@@ -1252,7 +1302,7 @@ function openReviewKeepScroll(draft){
   const y = $('#sheet').scrollTop; openReview(draft); $('#sheet').scrollTop = y;
 }
 
-function saveMeal(draft){
+async function saveMeal(draft){
   const meal = {
     id: draft.id || uid(), type: draft.type, time: draft.time, source: draft.source,
     text: draft.text, thumb: draft.thumb, items: draft.items, note: draft.note, confidence: draft.confidence
@@ -1260,12 +1310,18 @@ function saveMeal(draft){
   const d = day(draft.date);
   const i = d.meals.findIndex(m => m.id === meal.id);
   if(i >= 0) d.meals[i] = meal; else d.meals.push(meal);
-  if(!saveData()){
-    meal.thumb = '';   // 容量不足時は写真なしで保存を試みる
-    if(!saveData()) return;
+  let note = '';
+  if(!save(DATA_KEY, data, true)){
+    // 容量不足: まず写真を軽くして保存し直す → それでもだめなら、この記録だけ写真なしで保存
+    await compactThumbs();
+    if(!save(DATA_KEY, data, true)){
+      meal.thumb = '';
+      if(!saveData()) return;
+      note = '(容量不足のため写真なし)';
+    }else note = '(写真を軽くして保存)';
   }
   closeSheet(); render();
-  toast(draft.id ? '変更を保存しました' : '記録しました');
+  toast((draft.id ? '変更を保存しました' : '記録しました') + note);
 }
 
 function openMeal(id){
@@ -1420,7 +1476,7 @@ function openCopyText({title, prompt, placeholder, onSave, back, error}){
         <div class="row"><button class="btn btn-primary btn-sm" id="ctCopy">依頼文をコピー</button></div></div></li>
       <li><div><b>チャットアプリに貼り付けて送信</b><div class="hint">Claude・ChatGPT・Geminiなど、ふだん使っているアプリでOKです。</div></div></li>
       <li><div><b>返ってきた答えを貼り付け</b>
-        <textarea class="input" id="ctPaste" placeholder="${esc(placeholder)}" style="min-height:120px;font-size:14px;margin-bottom:var(--s2)"></textarea>
+        <textarea class="input" id="ctPaste" aria-label="チャットアプリの答え" placeholder="${esc(placeholder)}" style="min-height:120px;font-size:14px;margin-bottom:var(--s2)"></textarea>
         <div class="row">
           <button class="btn btn-secondary btn-sm" id="ctFromClip">ペースト</button>
           <button class="btn btn-primary btn-sm" id="ctSave">保存する</button>
@@ -1760,7 +1816,7 @@ function openHistory(){
     const base = t ? Math.min(v, t.kcal) : v, extra = t ? Math.max(0, v - t.kcal) : 0;
     const r = Math.min(5, bw/2);
     // 目標までは青磁、超えた分は濃い青磁を重ねる(ホームのリングと同じ考え方)
-    return `<g ${b.tapKey ? `data-day="${b.tapKey}" style="cursor:pointer"` : ''}>
+    return `<g ${b.tapKey ? `data-day="${b.tapKey}" role="button" tabindex="0" aria-label="${labelOf(b.tapKey)} ${r0(v)}キロカロリー${t && v > t.kcal ? '、目標より多め' : ''}" style="cursor:pointer"` : ''}>
       <rect x="${i*slot}" y="${top}" width="${slot}" height="${H-top-bottom}" fill="transparent"/>
       <rect x="${x}" y="${y(base)}" width="${bw}" height="${H-bottom-y(base)}" rx="${r}" fill="var(--celadon)"/>
       ${extra ? `<rect x="${x}" y="${y(v)}" width="${bw}" height="${y(base)-y(v)+r}" rx="${r}" fill="var(--celadon-deep)"/>` : ''}
@@ -1911,7 +1967,10 @@ function openHistory(){
   document.querySelectorAll('[data-range]').forEach(b => b.onclick = () => { histRange = b.dataset.range; histOffset = 0; openHistory(); });
   $('#histPrev').onclick = () => { histOffset++; openHistory(); };
   $('#histNext').onclick = () => { if(histOffset > 0){ histOffset--; openHistory(); } };
-  document.querySelectorAll('[data-day]').forEach(g => g.onclick = () => { viewKey = g.dataset.day; closeSheet(); render(); });
+  document.querySelectorAll('[data-day]').forEach(g => {
+    g.onclick = () => { viewKey = g.dataset.day; closeSheet(); render(); };
+    if(g.tagName.toLowerCase() === 'g') g.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); g.onclick(); } };
+  });
 }
 $('#btnWeek').onclick = () => { histOffset = 0; openHistory(); };
 
@@ -1967,6 +2026,12 @@ function openSettings(welcome){
       <div class="row"><button class="btn btn-secondary" id="btnExport">バックアップを保存</button><button class="btn btn-secondary" id="btnImport">バックアップから戻す</button></div>
       <div class="hint">iPhoneでは、長く使わないとブラウザがデータを消すことがあります。ときどきバックアップしておくと安心です。</div>
     </div>
+    ${(() => { const si = storageInfo(), pct = Math.min(100, Math.round(si.ratio*100));
+      return `<div class="field"><span class="lbl">保存容量の目安</span>
+        <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="保存容量の使用率"><i style="width:${pct}%"></i></div>
+        <div class="hint">${pct}%を使用中(写真 ${si.photos}枚で${Math.round(si.photoChars / Math.max(1, si.used) * 100)}%)。${pct >= 70 ? '<b style="color:var(--ink)">残りが少なくなっています。</b>' : ''}写真を軽くすると、一覧の小さな写真の画質を少し下げて容量を空けます。記録の内容は変わりません。</div>
+        <div class="row" style="justify-content:flex-start;margin-top:var(--s2)"><button class="btn btn-secondary btn-sm" id="btnCompact" style="flex:0 0 auto" ${si.photos ? '' : 'disabled'}>写真を軽くする</button></div>
+      </div>`; })()}
     <button class="btn btn-text danger btn-block" id="btnWipe">すべての記録を削除</button>`}
     <p class="hint" style="margin-top:16px">数値はAIによる推定で、誤差があります。医療的な判断はしません。持病や服薬がある場合は、医師や管理栄養士の指示を優先してください。</p>
   `);
@@ -2044,6 +2109,12 @@ function openSettings(welcome){
   };
   if(!welcome){
     $('#btnExport').onclick = exportData;
+    $('#btnCompact').onclick = async () => {
+      const b = $('#btnCompact'); b.disabled = true; b.textContent = '軽くしています…';
+      const before = storageInfo().used, r = await compactThumbs();
+      if(saveData()){ const after = storageInfo().used; toast(r.saved ? `写真を軽くしました(約${Math.max(1, Math.round((before - after) / before * 100))}%空きました)` : 'すでに十分軽くなっています'); }
+      openSettings();
+    };
     $('#btnImport').onclick = () => { $('#importInput').value = ''; $('#importInput').click(); };
     $('#btnWipe').onclick = () => {
       if(!confirm('すべての食事記録とアドバイスを削除します。元に戻せません。よろしいですか?')) return;
@@ -2087,11 +2158,21 @@ function shift(n){ const d = fromKey(viewKey); d.setDate(d.getDate() + n); const
 $('#prevDay').onclick = () => shift(-1);
 $('#nextDay').onclick = () => shift(1);
 $('#goToday').onclick = () => { viewKey = dkey(new Date()); render(); };
-document.addEventListener('visibilitychange', () => { if(!document.hidden) render(); });
+// 開いたまま日付をまたいだとき、「今日」を見ていたなら新しい今日へ移す(前日に記録してしまうのを防ぐ)
+let lastToday = dkey(new Date());
+function syncToday(){
+  const t = dkey(new Date());
+  if(t !== lastToday){ if(viewKey === lastToday) viewKey = t; lastToday = t; }
+  render();
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden) syncToday(); });
+window.addEventListener('pageshow', syncToday);
+window.addEventListener('focus', syncToday);
 
 /* ---------- start ---------- */
 render();
 if(!localStorage.getItem(SET_KEY)) openSettings(true);
+try{ const si = storageInfo(); if(si.ratio >= 0.7) setTimeout(() => toast('保存容量が残り少なめです。設定の「写真を軽くする」で空けられます'), 1200); }catch{}
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
